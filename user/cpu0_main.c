@@ -1,0 +1,35 @@
+#include "zf_common_headfile.h"
+#pragma section all "cpu0_dsram"
+
+int core0_main(void)
+{
+    clock_init();                   // 获取时钟频率<务必保留>
+    debug_init();                   // 初始化默认调试串口
+    interrupt_global_disable();
+
+    Motor_Init();
+    Servo_Init();
+    key_init(10);
+    Led_Init();
+    Buzz_Init();
+    oled_init();
+    Encoder_Init();
+    disable_Watchdog();
+    Pid_Init(&StraightDirectionPID);
+    Pid_Init(&CurveDirectionPID);
+    Pid_Init(&SpeedPID);
+    PidValue();
+    interrupt_global_enable(0);
+    pit_ms_init(CCU60_CH0, 5);
+    pit_start(CCU60_CH0);
+    Menu_Init();
+    cpu_wait_event_ready();         // 等待所有核心初始化完毕
+
+    while (TRUE)
+    {
+        Led_Ctrl(LEDALL,ON);
+        MainFunc();
+    }
+}
+
+#pragma section all restore
