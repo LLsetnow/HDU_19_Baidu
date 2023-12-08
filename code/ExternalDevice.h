@@ -7,12 +7,16 @@ extern float BatteryVoltage;
 void Get_Battery();
 
 
+#define ServoMotorPWM             (ATOM1_CH2_P21_4)
+#define ServoMotorFREQ            (50)//定义主板上舵机频率 请务必注意范围 50-300
 extern uint16 ServoMid;
 extern uint16 ServoRange;
 void Servo_Init(void);
 void Set_Angel(uint16 angel);
 
 
+#define PWMAdvance               ATOM0_CH4_P02_4
+#define PWMRetreat               ATOM0_CH5_P02_5
 extern uint8 MotorFlag;
 extern uint32 PWMOut;
 extern volatile int16 Set_Ts1;
@@ -28,7 +32,7 @@ void Encoder_Init(void);
 void EncoderValue_Get(void);
 
 
-#define BUZZ P20_10
+#define BUZZ P33_10
 typedef enum
 {
     BUZZ0=0,

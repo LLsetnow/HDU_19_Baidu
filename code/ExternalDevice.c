@@ -11,8 +11,6 @@ void Get_Battery()
 /***************************电池****************************/
 
 /***************************舵机****************************/
-#define ServoMotorPWM             (ATOM1_CH2_P21_4)
-#define ServoMotorFREQ            (50)//定义主板上舵机频率 请务必注意范围 50-300
 uint16 ServoMid=750;
 uint16 ServoRange=200;
 
@@ -28,9 +26,6 @@ void Set_Angel(uint16 angel)
 /***************************舵机****************************/
 
 /***************************电机****************************/
-#define PWMAdvance               ATOM0_CH4_P02_4
-#define PWMRetreat               ATOM0_CH5_P02_5
-
 uint8 MotorFlag=0;
 int32 PWMMax=9990;
 int32 PWMMin=-9990;

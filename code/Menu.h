@@ -13,7 +13,7 @@ struct MenuTree
      MT NextSibling;
 };
 extern MT Root;//¸ù½Úµã
-extern MT FirstLevelMenu[9];
+extern MT FirstLevelMenu[8];
 extern MT Iterator;
 
 void MainFunc(void);
@@ -23,5 +23,6 @@ void PID(void);
 void InitParameter(void);
 void SpeedStrategy(void);
 void Test_Hardware(void);
+void Test_Key(void);
 
 #endif

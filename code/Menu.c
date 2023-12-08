@@ -2,13 +2,16 @@
 #include<stdlib.h>
 
 MT Root;//根节点
-MT FirstLevelMenu[9];
+MT FirstLevelMenu[8];//一级菜单
 MT Iterator;
 
 uint8 RowCursor=0;
 uint8 Level=0;
 
-uint16 Dutyfactor=750;
+uint16 ServoDutyfactor=750;
+uint16 MotorPWM_1=0;
+uint16 MotorPWM_2=0;
+
 void MainFunc()
 {
     oled_show_string(0,RowCursor,">>");
@@ -30,10 +33,11 @@ void MainFunc()
         oled_clear();
         switch(RowCursor)
         {
-            case 0: Iterator=FirstLevelMenu[1];break;
-            case 1: Iterator=FirstLevelMenu[2];break;
-            case 2: Iterator=FirstLevelMenu[3];break;
-            case 3: Iterator=FirstLevelMenu[4];break;
+            case 0: Iterator=FirstLevelMenu[0];break;
+            case 1: Iterator=FirstLevelMenu[1];break;
+            case 2: Iterator=FirstLevelMenu[2];break;
+            case 3: Iterator=FirstLevelMenu[3];break;
+            case 4: Iterator=FirstLevelMenu[4];break;
             default:break;
         }
     }
@@ -44,7 +48,7 @@ void MainFunc()
     }
 
     key_scanner();
-    system_delay_ms(30);
+    system_delay_ms(20);
 }
 
 void Menu_Init()
@@ -52,6 +56,7 @@ void Menu_Init()
     uint8 i;
     Root=(MT)malloc(sizeof(struct MenuTree));
     Iterator=(MT)malloc(sizeof(struct MenuTree));
+    FirstLevelMenu[0]=(MT)malloc(sizeof(struct MenuTree));
     FirstLevelMenu[1]=(MT)malloc(sizeof(struct MenuTree));
     FirstLevelMenu[2]=(MT)malloc(sizeof(struct MenuTree));
     FirstLevelMenu[3]=(MT)malloc(sizeof(struct MenuTree));
@@ -59,7 +64,6 @@ void Menu_Init()
     FirstLevelMenu[5]=(MT)malloc(sizeof(struct MenuTree));
     FirstLevelMenu[6]=(MT)malloc(sizeof(struct MenuTree));
     FirstLevelMenu[7]=(MT)malloc(sizeof(struct MenuTree));
-    FirstLevelMenu[8]=(MT)malloc(sizeof(struct MenuTree));
 
 
     Root->Level=0;
@@ -68,22 +72,23 @@ void Menu_Init()
     Root->FirstChild=FirstLevelMenu[1];
     Root->NextSibling=NULL;
     Iterator=Root;
-    for( i=1;i<=8;i++) {
+    for( i=0;i<=7;i++) {
         FirstLevelMenu[i]->Level=1;
-        if(i!=8){
+        if(i!=7){
             FirstLevelMenu[i]->NextSibling=FirstLevelMenu[i+1];
         }
-        if(i==1) {
+        if(i==0) {
             FirstLevelMenu[1]->Father=Root;
         }
         else {
             FirstLevelMenu[i]->Father=FirstLevelMenu[i-1];
         }
     }
-    FirstLevelMenu[1]->PValue=&PID;
-    FirstLevelMenu[2]->PValue=&InitParameter;
-    FirstLevelMenu[3]->PValue=&SpeedStrategy;
-    FirstLevelMenu[4]->PValue=&Test_Hardware;
+    FirstLevelMenu[0]->PValue=&PID;
+    FirstLevelMenu[1]->PValue=&InitParameter;
+    FirstLevelMenu[2]->PValue=&SpeedStrategy;
+    FirstLevelMenu[3]->PValue=&Test_Hardware;
+    FirstLevelMenu[4]->PValue=&Test_Key;
 }
 
 void MainMenu()
@@ -92,6 +97,7 @@ void MainMenu()
     oled_show_string(30,1,"InitParameter");
     oled_show_string(30,2,"SpeedStrategy");
     oled_show_string(30,3,"Test_Hardware");
+    oled_show_string(30,4,"Test_Key");
 }
 
 void PID()
@@ -169,13 +175,68 @@ void InitParameter()
 void SpeedStrategy()
 {
     oled_show_string(20,0,"Wait to upgrade");
+    oled_show_string(20,1,"Wait to upgrade");
+    oled_show_string(20,2,"Wait to upgrade");
+    oled_show_string(20,3,"Wait to upgrade");
+    oled_show_string(20,4,"Wait to upgrade");
+    oled_show_string(20,5,"Wait to upgrade");
+    oled_show_string(20,6,"Wait to upgrade");
+    oled_show_string(20,7,"Wait to upgrade");
 }
 
 void Test_Hardware()
 {
     oled_show_string(20,0,"ServoPWM:");
-    oled_show_float(90,0,Dutyfactor,2,2);
-    if(key_get_state(KEY_3) == KEY_SHORT_PRESS) {Dutyfactor+=1;key_clear_state(KEY_3);}
-    if(key_get_state(KEY_4) == KEY_SHORT_PRESS) {Dutyfactor-=1;key_clear_state(KEY_4);}
-    Set_Angel(Dutyfactor);
+    oled_show_int(90,0,ServoDutyfactor,3);
+    Set_Angel(ServoDutyfactor);
+
+    oled_show_string(30,1,"P02_4:");
+    oled_show_int(80,1,MotorPWM_1,4);
+    oled_show_string(30,2,"P02_5:");
+    oled_show_int(80,2,MotorPWM_2,4);
+    pwm_set_duty(PWMAdvance,MotorPWM_1);
+    pwm_set_duty(PWMRetreat,MotorPWM_2);
+
+    if(key_get_state(KEY_3) == KEY_SHORT_PRESS) {
+        switch(RowCursor)
+        {
+            case 0:ServoDutyfactor+=1;break;
+            case 1:MotorPWM_1+=500;break;
+        }
+        key_clear_state(KEY_3);
+    }
+    if(key_get_state(KEY_4) == KEY_SHORT_PRESS) {
+        switch(RowCursor)
+        {
+            case 0:ServoDutyfactor-=1;break;
+            case 1:MotorPWM_2+=500;break;
+        }
+        key_clear_state(KEY_4);
+    }
+}
+
+void Test_Key()
+{
+    uint8 key1=9,key2=9,key3=9,key4=9,key5=9,key6=9,key7=9;
+    key1=gpio_get_level(P11_2);
+    key2=gpio_get_level(P13_3);
+    key3=gpio_get_level(P11_3);
+    key4=gpio_get_level(P11_6);
+    key5=gpio_get_level(P11_9);
+    key6=gpio_get_level(P11_10);
+    key7=gpio_get_level(P11_11);
+    oled_show_uint(0,0,key1,1);
+    oled_show_uint(0,1,key2,1);
+    oled_show_uint(0,2,key3,1);
+    oled_show_uint(0,3,key4,1);
+    oled_show_uint(0,4,key5,1);
+    oled_show_uint(0,5,key6,1);
+    oled_show_uint(0,6,key7,1);
+    oled_show_string(60,0,"P11_2");
+    oled_show_string(60,1,"P13_3");
+    oled_show_string(60,2,"P11_3");
+    oled_show_string(60,3,"P11_6");
+    oled_show_string(60,4,"P11_9");
+    oled_show_string(60,5,"P11_10");
+    oled_show_string(60,6,"P11_11");
 }
