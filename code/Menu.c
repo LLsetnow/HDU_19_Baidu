@@ -12,7 +12,7 @@ uint16 ServoDutyfactor=750;
 uint16 MotorPWM_1=0;
 uint16 MotorPWM_2=0;
 
-void MainFunc()
+void MainFunc()//test
 {
     oled_show_string(0,RowCursor,">>");
     if(key_get_state(KEY_2)==KEY_SHORT_PRESS){
