@@ -4,7 +4,7 @@
 #include "zf_common_headfile.h"
 
 extern float BatteryVoltage;
-void Get_Battery();
+void Get_Battery(void);
 
 
 #define ServoMotorPWM             (ATOM1_CH2_P21_4)
@@ -27,9 +27,14 @@ void Motor_Init(void);
 void Set_MoterSpeed(int32 MotorSpeed);
 
 
+#define EncoderValue_to_RealSpeed  3.42
 extern int16 EncoderValue;
+extern float CarSpeed;
 void Encoder_Init(void);
 void EncoderValue_Get(void);
+
+
+void Get_GyroValue(void);
 
 
 #define BUZZ P33_10

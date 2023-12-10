@@ -41,12 +41,14 @@ void core1_main(void)
     disable_Watchdog();                     // 关闭看门狗
     interrupt_global_enable(0);             // 打开全局中断
 
-
+    uart_init(EdgeboardUart,115200,UART0_TX_P14_0,UART0_RX_P14_1);
+    //wireless_uart_init();
 
     cpu_wait_event_ready();                 // 等待所有核心初始化完毕
     while (TRUE)
     {
-
+        Get_GyroValue();
+        //DirError[70]=uart_read_byte (EdgeboardUart);
     }
 }
 #pragma section all restore

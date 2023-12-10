@@ -9,11 +9,12 @@ int core0_main(void)
 
     Motor_Init();
     Servo_Init();
+    Encoder_Init();
+    icm20602_init();
     key_init(10);
     Led_Init();
     Buzz_Init();
     oled_init();
-    Encoder_Init();
     disable_Watchdog();
     Pid_Init(&StraightDirectionPID);
     Pid_Init(&CurveDirectionPID);
@@ -22,12 +23,13 @@ int core0_main(void)
     interrupt_global_enable(0);
     pit_ms_init(CCU60_CH0, 5);
     pit_start(CCU60_CH0);
+    adc_init (ADC0_CH0_A0, ADC_12BIT);
     Menu_Init();
+
     cpu_wait_event_ready();         // 等待所有核心初始化完毕
 
-    while (TRUE)
+    while(TRUE)
     {
-        Led_Ctrl(LEDALL,ON);
         MainFunc();
     }
 }

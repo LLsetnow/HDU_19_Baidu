@@ -89,3 +89,6 @@ void FF_Calculate(FF_struct *FF,float Input)
     FF->Last_In=FF->In;
 }
 /***************************Ç°À¡*****************************/
+
+
+

@@ -1,4 +1,4 @@
 code/Control.o :	../code/Control.c
 ../code/Control.c :
-code/Control.o :	d:/AURIX\ Project/HDU_19_BaiDu/code/Control.h
-d:/AURIX\ Project/HDU_19_BaiDu/code/Control.h :
+code/Control.o :	d:/adsworkspace/HDU_19_BaiDu/code/Control.h
+d:/adsworkspace/HDU_19_BaiDu/code/Control.h :

@@ -111,6 +111,7 @@
 #include "Menu.h"
 #include "ExternalDevice.h"
 #include "Control.h"
+#include "TrackInformation.h"
 //=====================================================”√ªß≤„======================================================
 
 #endif

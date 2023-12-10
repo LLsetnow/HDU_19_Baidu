@@ -62,7 +62,7 @@ void Set_MoterSpeed(int32 MotorSpeed)
 
 /***************************±àÂëÆ÷****************************/
 int16 EncoderValue=0;
-
+float CarSpeed=0;
 void Encoder_Init()
 {
     encoder_dir_init(TIM5_ENCODER, TIM5_ENCODER_CH1_P10_3, TIM5_ENCODER_CH2_P10_1);
@@ -70,10 +70,21 @@ void Encoder_Init()
 
 void EncoderValue_Get()
 {
-    EncoderValue = encoder_get_count(TIM5_ENCODER);//×ó
+    EncoderValue = encoder_get_count(TIM5_ENCODER);
+    CarSpeed = EncoderValue * EncoderValue_to_RealSpeed;
     encoder_clear_count(TIM5_ENCODER);
 }
 /***************************±àÂëÆ÷****************************/
+
+/***************************ÍÓÂÝÒÇ****************************/
+void Get_GyroValue()
+{
+    icm20602_get_acc();
+    icm20602_get_gyro();
+}
+
+
+/***************************ÍÓÂÝÒÇ****************************/
 
 /***************************·äÃùÆ÷****************************/
 void Buzz_Init(void)

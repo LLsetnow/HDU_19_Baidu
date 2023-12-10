@@ -12,8 +12,9 @@ uint16 ServoDutyfactor=750;
 uint16 MotorPWM_1=0;
 uint16 MotorPWM_2=0;
 
-void MainFunc()//test
+void MainFunc()
 {
+    Get_Battery();
     oled_show_string(0,RowCursor,">>");
     if(key_get_state(KEY_2)==KEY_SHORT_PRESS){
         oled_show_string(0,RowCursor,"  ");
@@ -98,6 +99,7 @@ void MainMenu()
     oled_show_string(30,2,"SpeedStrategy");
     oled_show_string(30,3,"Test_Hardware");
     oled_show_string(30,4,"Test_Key");
+    oled_show_float(90,0,BatteryVoltage,2,2);
 }
 
 void PID()
@@ -174,8 +176,14 @@ void InitParameter()
 
 void SpeedStrategy()
 {
-    oled_show_string(20,0,"Wait to upgrade");
-    oled_show_string(20,1,"Wait to upgrade");
+    oled_show_string(20,0,"CarSpeed:");
+    oled_show_float(90,0,CarSpeed,3,2);
+
+    oled_show_string(20,1,"Ga:");
+    oled_show_int(40,1,icm20602_acc_x,3);
+    oled_show_int(60,1,icm20602_acc_y,3);
+    oled_show_int(80,1,icm20602_acc_z,3);
+
     oled_show_string(20,2,"Wait to upgrade");
     oled_show_string(20,3,"Wait to upgrade");
     oled_show_string(20,4,"Wait to upgrade");
@@ -197,11 +205,29 @@ void Test_Hardware()
     pwm_set_duty(PWMAdvance,MotorPWM_1);
     pwm_set_duty(PWMRetreat,MotorPWM_2);
 
+    oled_show_string(20,3,"Buzz:");
+    oled_show_uint(90,3,gpio_get_level(BUZZ),1);
+
+    oled_show_string(20,4,"LED1:");
+    oled_show_uint(90,4,gpio_get_level(LED0p),1);
+    oled_show_string(20,5,"LED2:");
+    oled_show_uint(90,5,gpio_get_level(LED1p),1);
+    oled_show_string(20,6,"LED3:");
+    oled_show_uint(90,6,gpio_get_level(LED2p),1);
+    oled_show_string(20,7,"LED4:");
+    oled_show_uint(90,7,gpio_get_level(LED3p),1);
+
     if(key_get_state(KEY_3) == KEY_SHORT_PRESS) {
         switch(RowCursor)
         {
             case 0:ServoDutyfactor+=1;break;
             case 1:MotorPWM_1+=500;break;
+            case 2:MotorPWM_2+=500;break;
+            case 3:Buzz_Ctrl(BUZZ0, ON);break;
+            case 4:Led_Ctrl(LED0, ON);break;
+            case 5:Led_Ctrl(LED1, ON);break;
+            case 6:Led_Ctrl(LED2, ON);break;
+            case 7:Led_Ctrl(LED3, ON);break;
         }
         key_clear_state(KEY_3);
     }
@@ -209,7 +235,13 @@ void Test_Hardware()
         switch(RowCursor)
         {
             case 0:ServoDutyfactor-=1;break;
-            case 1:MotorPWM_2+=500;break;
+            case 1:MotorPWM_1-=500;break;
+            case 2:MotorPWM_2-=500;break;
+            case 3:Buzz_Ctrl(BUZZ0, OFF);break;
+            case 4:Led_Ctrl(LED0, OFF);break;
+            case 5:Led_Ctrl(LED1, OFF);break;
+            case 6:Led_Ctrl(LED2, OFF);break;
+            case 7:Led_Ctrl(LED3, OFF);break;
         }
         key_clear_state(KEY_4);
     }
