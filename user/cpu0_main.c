@@ -15,7 +15,6 @@ int core0_main(void)
     key_init(10);
     Led_Init();
     Buzz_Init();
-    Buzz_Ctrl(BUZZ0, ON);
     oled_init();
     disable_Watchdog();
 

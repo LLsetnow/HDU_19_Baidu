@@ -99,6 +99,7 @@ void MainMenu()
     oled_show_string(30,2,"SpeedStrategy");
     oled_show_string(30,3,"Test_Hardware");
     oled_show_string(30,4,"Test_Key");
+    oled_show_uint(70,0,MotorFlag,1);
     oled_show_float(90,0,BatteryVoltage,2,2);
 }
 
@@ -179,17 +180,37 @@ void SpeedStrategy()
     oled_show_string(20,0,"CarSpeed:");
     oled_show_float(90,0,CarSpeed,3,2);
 
-    oled_show_string(20,1,"Ga:");
-    oled_show_int(40,1,icm20602_acc_x,3);
-    oled_show_int(60,1,icm20602_acc_y,3);
-    oled_show_int(80,1,icm20602_acc_z,3);
+    oled_show_string(20,1,"SetRunTime:");
+    oled_show_int(90,1,ToRunTime,2);
+    oled_show_string(20,2,"RunTimeFlag");
+    oled_show_uint(90,2,RunTimeFlag,1);
 
-    oled_show_string(20,2,"Wait to upgrade");
     oled_show_string(20,3,"Wait to upgrade");
     oled_show_string(20,4,"Wait to upgrade");
     oled_show_string(20,5,"Wait to upgrade");
     oled_show_string(20,6,"Wait to upgrade");
     oled_show_string(20,7,"Wait to upgrade");
+
+    if(key_get_state(KEY_3) == KEY_SHORT_PRESS){
+        switch(RowCursor)
+        {
+            case 0: MotorFlag=1; break;
+            case 1: ToRunTime+=1; break;
+            case 2: RunTimeFlag=1; break;
+            default: break;
+        }
+        key_clear_state(KEY_3);
+    }
+    if(key_get_state(KEY_4) == KEY_SHORT_PRESS){
+        switch(RowCursor)
+        {
+            case 0: MotorFlag=0; break;
+            case 1: ToRunTime-=1; break;
+            case 2: RunTimeFlag=0; break;
+            default: break;
+        }
+        key_clear_state(KEY_4);
+    }
 }
 
 void Test_Hardware()

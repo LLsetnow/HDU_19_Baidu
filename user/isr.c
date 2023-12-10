@@ -47,7 +47,21 @@ IFX_INTERRUPT(cc60_pit_ch0_isr, 0, CCU6_0_CH0_ISR_PRIORITY)
 
     if(MotorFlag==1)
     {
+        RunedTime++;
+
         Set_MoterSpeed(PWMOut);
+
+
+
+
+        if((float)RunedTime/200 > (float)ToRunTime && RunTimeFlag==1)
+        {
+            MotorFlag=0;
+        }
+    }
+    else
+    {
+        RunedTime=0;
     }
 }
 

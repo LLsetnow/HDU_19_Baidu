@@ -1,5 +1,7 @@
 #ifndef CODE_CONTROL_H_
 #define CODE_CONTROL_H_
+
+#include "zf_common_headfile.h"
 /**************************************传统PID控制*****************************************/
 typedef struct
 {
@@ -50,6 +52,13 @@ void FF_Init(FF_struct *FF,float KP,float KD,float Filter_Coe);
 void FF_Calculate(FF_struct *FF,float Input);
 /**************************************前馈控制*****************************************/
 
+
+
+/***************************控制跑车时间*****************************/
+extern uint8 RunTimeFlag;
+extern int64 RunedTime;//200:1s
+extern uint8 ToRunTime;
+/***************************控制跑车时间*****************************/
 
 
 
