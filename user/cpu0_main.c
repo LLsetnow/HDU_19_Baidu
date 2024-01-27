@@ -11,7 +11,7 @@ int core0_main(void)
     Motor_Init();
     Servo_Init();
     Encoder_Init();
-    //icm20602_init();
+    //imu963ra_init();
     key_init(10);
     Led_Init();
     Buzz_Init();
@@ -21,13 +21,16 @@ int core0_main(void)
     Pid_Init(&StraightDirectionPID);
     Pid_Init(&CurveDirectionPID);
     Pid_Init(&SpeedPID);
+    FF_Init(&SpeedFF,10,2,0.3);
     PidValue();
     Menu_Init();
 
     interrupt_global_enable(0);
     pit_ms_init(CCU60_CH0, 5);
     pit_start(CCU60_CH0);
-    adc_init (ADC0_CH0_A0, ADC_12BIT);
+//    pit_ms_init(CCU61_CH0, 5);
+//    pit_start(CCU60_CH1);
+    adc_init (ADC0_CH0_A0, ADC_10BIT);
 
     cpu_wait_event_ready();         // 等待所有核心初始化完毕
     Buzz_Ctrl(BUZZ0, ON);

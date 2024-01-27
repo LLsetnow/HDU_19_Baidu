@@ -3,8 +3,8 @@
 
 #include "zf_common_headfile.h"
 
-#define EdgeboardUart UART_0
-extern uint8 DirError[70];
+extern uint8 DirError;
+extern int TrueDirError;
 extern uint8 TrackState;//0：弯道   1：短直道   2：中直道   3：长直道
 extern uint8 RoundaboutFlag;
 extern uint8 ContinuousSCurveFlag;

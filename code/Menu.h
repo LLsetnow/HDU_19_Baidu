@@ -24,5 +24,6 @@ void InitParameter(void);
 void SpeedStrategy(void);
 void Test_Hardware(void);
 void Test_Key(void);
+void Mode(void);
 
 #endif

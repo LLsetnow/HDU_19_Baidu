@@ -41,14 +41,16 @@ void core1_main(void)
     disable_Watchdog();                     // 关闭看门狗
     interrupt_global_enable(0);             // 打开全局中断
 
-    uart_init(EdgeboardUart,115200,UART0_TX_P14_0,UART0_RX_P14_1);
+    Init_usbStr();
+    //uart_init(UART_0,115200,UART0_TX_P14_0,UART0_RX_P14_1);
+    uart_init(UART_0,115200,UART0_TX_P15_2,UART0_RX_P15_3);
+    uart_rx_interrupt(UART_0, 1);
     //wireless_uart_init();
 
     cpu_wait_event_ready();                 // 等待所有核心初始化完毕
     while (TRUE)
     {
-        Get_GyroValue();
-        //DirError[70]=uart_read_byte (EdgeboardUart);
+        //printf("%d,%d\r\n",(int)CarSpeed,_Speed);
     }
 }
 #pragma section all restore

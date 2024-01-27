@@ -10,31 +10,31 @@ void Get_Battery(void);
 
 
 /***************************舵机****************************/
-#define ServoMotorPWM             (ATOM1_CH2_P21_4)
+#define ServoMotorPWM             (ATOM0_CH2_P21_4)
 #define ServoMotorFREQ            (50)//定义主板上舵机频率 请务必注意范围 50-300
 extern uint16 ServoMid;
-extern uint16 ServoRange;
+extern uint16 ServoMax;
+extern uint16 ServoMin;
 void Servo_Init(void);
-void Set_Angel(uint16 angel);
+void Servo_Constrain(float* angle);
+void Set_Angel(uint16 angle);
 /***************************舵机****************************/
 
 
 /***************************电机****************************/
-#define PWMAdvance               ATOM0_CH4_P02_4
-#define PWMRetreat               ATOM0_CH5_P02_5
+#define PWMAdvance               ATOM1_CH1_P21_3
+#define PWMRetreat               ATOM1_CH0_P21_2
 extern uint8 MotorFlag;
 extern uint32 PWMOut;
-extern volatile int16 Set_Ts1;
-extern volatile int16 Set_Ts2;
-extern volatile int16 Set_Ts3;
-extern volatile int16 Set_Ts4;
+extern int32 PWMMax;
+extern int32 PWMMin;
 void Motor_Init(void);
 void Set_MoterSpeed(int32 MotorSpeed);
 /***************************电机****************************/
 
 
 /***************************编码器****************************/
-#define EncoderValue_to_RealSpeed  3.42
+#define EncoderValue_to_RealSpeed  1.0
 extern int16 EncoderValue;
 extern float CarSpeed;
 void Encoder_Init(void);
@@ -48,7 +48,7 @@ void Get_GyroValue(void);
 
 
 /***************************蜂鸣器****************************/
-#define BUZZ P33_10
+#define BUZZ P33_13
 typedef enum
 {
     BUZZ0=0,
@@ -65,10 +65,10 @@ void Buzz_Ctrl(BUZZn_e BUZZno, BUZZs_e sta);
 /***************************蜂鸣器****************************/
 
 
-#define LED0p      P20_8
-#define LED1p      P20_9
-#define LED2p      P21_4
-#define LED3p      P21_5
+#define LED0p      P33_12
+#define LED1p      P33_11
+#define LED2p      P20_8
+#define LED3p      P20_9
 typedef enum
 {
     LED0=0,

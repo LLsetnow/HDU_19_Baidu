@@ -6,34 +6,38 @@ float BatteryVoltage=0.0;
 
 void Get_Battery()
 {
-    BatteryVoltage = ((adc_mean_filter_convert(ADC0_CH0_A0,5))/255.0)*FullBatteryVoltage;
+    BatteryVoltage = adc_mean_filter_convert(ADC0_CH0_A0,5)*0.0121+1.1341;
 }
 /***************************电池****************************/
 
 /***************************舵机****************************/
-uint16 ServoMid=750;
-uint16 ServoRange=200;
+uint16 ServoMid=738;
+uint16 ServoMax=950;
+uint16 ServoMin=550;
 
 void Servo_Init()
 {
     pwm_init(ServoMotorPWM,ServoMotorFREQ,ServoMid);
 }
 
-void Set_Angel(uint16 angel)
+void Servo_Constrain(float* angle)
 {
-    pwm_set_duty(ServoMotorPWM,angel);
+    if(*angle > ServoMax) *angle=ServoMax;
+    if(*angle < ServoMin) *angle=ServoMin;
+}
+
+void Set_Angel(uint16 angle)
+{
+    pwm_set_duty(ServoMotorPWM,angle);
 }
 /***************************舵机****************************/
 
 /***************************电机****************************/
 uint8 MotorFlag=0;
-int32 PWMMax=9990;
-int32 PWMMin=-9990;
-uint32 PWMOut=2000;
-volatile int16 Set_Ts1=400;
-volatile int16 Set_Ts2=320;
-volatile int16 Set_Ts3=256;
-volatile int16 Set_Ts4=205;
+int32 PWMMax=8000;
+int32 PWMMin=-8000;
+uint32 PWMOut= 0;
+
 
 void Motor_Init()
 {
@@ -65,14 +69,14 @@ int16 EncoderValue=0;
 float CarSpeed=0;
 void Encoder_Init()
 {
-    encoder_dir_init(TIM5_ENCODER, TIM5_ENCODER_CH1_P10_3, TIM5_ENCODER_CH2_P10_1);
+    encoder_dir_init(TIM6_ENCODER, TIM6_ENCODER_CH1_P20_3, TIM6_ENCODER_CH2_P20_0);
 }
 
 void EncoderValue_Get()
 {
-    EncoderValue = encoder_get_count(TIM5_ENCODER);
+    EncoderValue = encoder_get_count(TIM6_ENCODER);
     CarSpeed = EncoderValue * EncoderValue_to_RealSpeed;
-    encoder_clear_count(TIM5_ENCODER);
+    encoder_clear_count(TIM6_ENCODER);
 }
 /***************************编码器****************************/
 

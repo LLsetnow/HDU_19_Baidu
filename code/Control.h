@@ -62,4 +62,24 @@ extern uint8 ToRunTime;
 
 
 
+/***************************动态前瞻*****************************/
+void DynamicAnchor(void);
+/***************************动态前瞻*****************************/
+
+
+
+/***************************速度策略*****************************/
+extern volatile int16 Set_Ts1;
+extern volatile int16 Set_Ts2;
+extern volatile int16 Set_Ts3;
+extern volatile int16 Set_Ts4;
+extern volatile int16 _Speed;
+void DynamicSpeed(void);
+/***************************速度策略*****************************/
+
+
+
+/***************************开闭环切换*****************************/
+extern uint8 OpenOrClosedFlag;
+/***************************开闭环切换*****************************/
 #endif
