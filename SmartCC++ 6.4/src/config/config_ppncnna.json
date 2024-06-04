@@ -1,0 +1,5 @@
+{
+    "mode": "professional",
+    "model_dir": "../res/model/yv3_320_0514",
+    "model_file": "deploy_paddle"
+}

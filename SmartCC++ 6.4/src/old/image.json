@@ -1,0 +1,12 @@
+{
+    "model_config": "../model/yolov3_mobilenet_v1_prune_newdatasets5_30MB",
+    "input": {
+        "type": "image",
+        "path": "../treat.jpg"
+    },
+    "debug": {
+        "display_enable": true,
+        "predict_log_enable": true,
+        "predict_time_log_enable": true
+    }
+}
