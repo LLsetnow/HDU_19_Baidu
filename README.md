@@ -10,9 +10,25 @@
 
 ## What the car sees
 
-**Dataset examples.** We collected these still images to develop and debug the vision pipeline. The sequence below does not document a vehicle run.
+For the 19th National University Students Intelligent Car Race, our team at Hangzhou Dianzi University ran two vision tasks on a Baidu EdgeBoard. In the public **6.4** code, one loop follows the track edges, while a separate thread runs YOLOv3 to identify course elements. This lets the car update its steering while inference is still running.
 
-For the 19th National University Students Intelligent Car Race, our team at Hangzhou Dianzi University ran two vision tasks on a Baidu EdgeBoard. One loop follows the track edges, while a separate thread runs YOLOv3 to identify course elements. This lets the car update its steering while inference is still running.
+By August, we had added separate handling for different roundabout sizes and vehicle classes. Our team kept two builds labeled **0818**. One controlled the car. The other let us step through stored frames on the EdgeBoard with steering disabled, so we could examine how the lane estimate changed near an obstacle.
+
+### How does an obstacle change the lane estimate?
+
+| Clear lane | Cone | Dark obstacle |
+| --- | --- | --- |
+| ![A straight red centerline runs between the edges of the white track.](docs/media/lane-clear.webp) | ![A yellow box marks a cone. The red centerline bends left near it.](docs/media/lane-cone.webp) | ![A dark block cuts into the right edge of the white lane. The red line curves to its left.](docs/media/lane-obstacle.webp) |
+
+Each column is a single image from our team’s **0818** debugging archive. The top shows an annotated camera crop. The bottom shows the binary mask and lane boundaries. The red line marks the estimated center of the lane. We covered internal labels and readings in the camera crops and left the masks intact.
+
+On the clear stretch the estimate runs straight. Near the cone it bends left. In the last example, the dark obstacle blends into the background of the mask, making the track appear narrower. These independent examples document perception only. They cannot tell us how closely the car followed the estimated line.
+
+**版本与图示说明**　本仓库保留 6.4 源码。团队后续在 0818 工程中区分了不同尺寸的环岛与不同车辆类别，并可在关闭舵机输出的板端环境中逐帧检查存图。上排遮去了内部状态和读数，下排保留原始算法输出。红线为估计中线，不能据此推断实车行驶轨迹。
+
+### Dataset stills
+
+We collected these still images to develop and debug the vision pipeline. The sequence below does not document a vehicle run.
 
 | Striped line | Right bend | Cone section |
 | --- | --- | --- |
