@@ -8,6 +8,29 @@
 ![Contest](https://img.shields.io/badge/%E7%AC%AC%E5%8D%81%E4%B9%9D%E5%B1%8A%E6%99%BA%E8%83%BD%E8%BD%A6%E7%AB%9E%E8%B5%9B-%E7%99%BE%E5%BA%A6%E5%AE%8C%E5%85%A8%E6%A8%A1%E5%9E%8B%E7%BB%84-FF6A00)
 ![License](https://img.shields.io/badge/%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81-%E8%AF%B7%E5%8B%BF%E5%95%86%E7%94%A8-lightgrey)
 
+## What the car sees
+
+For the 19th National University Students Intelligent Car Race, our team at Hangzhou Dianzi University ran two vision tasks on a Baidu EdgeBoard. One loop follows the track edges, while a separate thread runs YOLOv3 to identify course elements. This lets the car update its steering while inference is still running.
+
+| Approaching the stripes | Entering the right bend | Cone section |
+| --- | --- | --- |
+| ![Front wheels approach a striped line across the track](docs/media/track-20.webp) | ![The white lane curves right across the camera view](docs/media/track-99.webp) | ![Yellow cones mark a path across the blue floor](docs/media/track-910.webp) |
+| Frame 20 | Frame 99 | Frame 910 |
+
+**[Watch the 8-second onboard replay](docs/media/track-replay.mp4)** · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
+
+The car crosses the striped line, follows a right bend and turns left. The cone section comes later in the recording, outside this excerpt. These camera frames are inputs for offline debugging. The [source file](SmartCC%2B%2B%206.4/res/samples/output_video2.mp4) lists 1 FPS. The silent preview plays frames 20–219 at 25 FPS for inspection, so it cannot establish actual speed or lap time. Frame numbers start at zero.
+
+### From a camera crop to a binary mask
+
+| Camera range reference | Cropped view | Binary mask |
+| --- | --- | --- |
+| ![Onboard view with the original distance annotations beside the lane](docs/media/track-range.webp) | ![The pale track contains a dark patch near the right edge](docs/media/track-crop.webp) | ![White track pixels surround a black gap where the dark patch appears](docs/media/track-mask.webp) |
+
+The dark patch creates an extra black-to-white transition. A scan across this row can find the patch before the actual track boundary. The track pipeline resizes the crop to 186 × 70 pixels and clamps Otsu’s threshold to the range 90–110. Compare the [archived calibration images](SmartCC%2B%2B%206.4/camera%20range) with the preprocessing code in [ImageProcess.cpp](SmartCC%2B%2B%206.4/ImageProcess.cpp#L293-L321). These are separate calibration examples.
+
+**素材说明**　车载画面取自本仓库离线调试样本。短片保留原始帧序，以每秒 25 帧展示，已移除音频与拍摄元数据，不能据此推算实车速度或比赛用时。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
+
 ---
 
 ## 一、赛事背景
