@@ -10,16 +10,18 @@
 
 ## What the car sees
 
+**Dataset examples.** We collected these still images to develop and debug the vision pipeline. The sequence below does not document a vehicle run.
+
 For the 19th National University Students Intelligent Car Race, our team at Hangzhou Dianzi University ran two vision tasks on a Baidu EdgeBoard. One loop follows the track edges, while a separate thread runs YOLOv3 to identify course elements. This lets the car update its steering while inference is still running.
 
-| Approaching the stripes | Entering the right bend | Cone section |
+| Striped line | Right bend | Cone section |
 | --- | --- | --- |
-| ![Front wheels approach a striped line across the track](docs/media/track-20.webp) | ![The white lane curves right across the camera view](docs/media/track-99.webp) | ![Yellow cones mark a path across the blue floor](docs/media/track-910.webp) |
+| ![Front wheels in the foreground and a striped line across the track](docs/media/track-20.webp) | ![The white lane curves right across the camera view](docs/media/track-99.webp) | ![Yellow cones mark a path across the blue floor](docs/media/track-910.webp) |
 | Frame 20 | Frame 99 | Frame 910 |
 
-**[Watch the 8-second onboard replay](docs/media/track-replay.mp4)** · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
+**[View the 8-second dataset preview](docs/media/track-replay.mp4)** · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
 
-The car crosses the striped line, follows a right bend and turns left. The cone section comes later in the recording, outside this excerpt. These camera frames are inputs for offline debugging. The [source file](SmartCC%2B%2B%206.4/res/samples/output_video2.mp4) lists 1 FPS. The silent preview plays frames 20–219 at 25 FPS for inspection, so it cannot establish actual speed or lap time. Frame numbers start at zero.
+The preview shows a striped line and two bends. The image with cones comes from a later part of the dataset. The [source file](SmartCC%2B%2B%206.4/res/samples/output_video2.mp4) lists 1 FPS. The silent preview presents images 20–219 at 25 FPS for inspection. This rate has no relation to the timing of the original scene. Frame numbers start at zero.
 
 ### From a camera crop to a binary mask
 
@@ -29,7 +31,7 @@ The car crosses the striped line, follows a right bend and turns left. The cone 
 
 The dark patch creates an extra black-to-white transition. A scan across this row can find the patch before the actual track boundary. The track pipeline resizes the crop to 186 × 70 pixels and clamps Otsu’s threshold to the range 90–110. Compare the [archived calibration images](SmartCC%2B%2B%206.4/camera%20range) with the preprocessing code in [ImageProcess.cpp](SmartCC%2B%2B%206.4/ImageProcess.cpp#L293-L321). These are separate calibration examples.
 
-**素材说明**　车载画面取自本仓库离线调试样本。短片保留原始帧序，以每秒 25 帧展示，已移除音频与拍摄元数据，不能据此推算实车速度或比赛用时。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
+**素材说明**　这段预览由采集数据集时保存的 200 张截图按序拼接而成，不能作为实车运行录像或比赛用时的证据。每秒 25 帧仅为展示设置。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
 
 ---
 
