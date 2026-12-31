@@ -18,26 +18,30 @@ By August, we had added separate handling for different roundabout sizes and veh
 
 | Clear lane | Cone | Dark obstacle |
 | --- | --- | --- |
-| ![A straight red centerline runs between the edges of the white track.](docs/media/lane-clear.webp) | ![A yellow box marks a cone. The red centerline bends left near it.](docs/media/lane-cone.webp) | ![A dark block cuts into the right edge of the white lane. The red line curves to its left.](docs/media/lane-obstacle.webp) |
+| ![A straight red centerline runs between the edges of the white track.](docs/media/diag-clear.webp) | ![A yellow box marks a cone. The red centerline bends left near it.](docs/media/diag-cone.webp) | ![A dark block cuts into the right edge of the white lane. The red line curves to its left.](docs/media/diag-obstacle.webp) |
 
-Each column is a single image from our team’s **0818** debugging archive. The top shows an annotated camera crop. The bottom shows the binary mask and lane boundaries. The red line marks the estimated center of the lane. We covered internal labels and readings in the camera crops and left the masks intact.
+Each column is a single image from our team’s **0818** debugging archive. The top shows an annotated camera crop. The bottom shows the binary mask and lane boundaries. The red line marks the estimated center of the lane. Both panels retain the original program annotations.
 
 On the clear stretch the estimate runs straight. Near the cone it bends left. In the last example, the dark obstacle blends into the background of the mask, making the track appear narrower. These independent examples document perception only. They cannot tell us how closely the car followed the estimated line.
 
-**版本与图示说明**　本仓库保留 6.4 源码。团队后续在 0818 工程中区分了不同尺寸的环岛与不同车辆类别，并可在关闭舵机输出的板端环境中逐帧检查存图。上排遮去了内部状态和读数，下排保留原始算法输出。红线为估计中线，不能据此推断实车行驶轨迹。
+**版本与图示说明**　本仓库保留 6.4 源码。团队后续在 0818 工程中区分了不同尺寸的环岛与不同车辆类别，并可在关闭舵机输出的板端环境中逐帧检查存图。上排保留程序绘制的状态和读数，下排为原始算法输出。红线为估计中线，不能据此推断实车行驶轨迹。
+
+### From cones to a bend · 6 s
+
+[![Front wheels, yellow cones and a dark block on the left side of the track](docs/media/board-0818.webp)](docs/media/board-0818.mp4)
+
+[Play the silent clip](docs/media/board-0818.mp4) · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
+
+This excerpt follows the cones past a dark block to a bend. It preserves 180 consecutive frames at the source file’s 30 fps. The team used the file for offline debugging in the 0818 project. The archive does not establish the original capture speed or whether the car was steering autonomously.
 
 ### Dataset stills
 
-We collected these still images to develop and debug the vision pipeline. The sequence below does not document a vehicle run.
+We collected these separate [dataset images](SmartCC%2B%2B%206.4/res/samples/output_video2.mp4) to develop the vision pipeline. Frame numbers start at zero.
 
 | Striped line | Right bend | Cone section |
 | --- | --- | --- |
 | ![Front wheels in the foreground and a striped line across the track](docs/media/track-20.webp) | ![The white lane curves right across the camera view](docs/media/track-99.webp) | ![Yellow cones mark a path across the blue floor](docs/media/track-910.webp) |
 | Frame 20 | Frame 99 | Frame 910 |
-
-**[View the 8-second dataset preview](docs/media/track-replay.mp4)** · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
-
-The preview shows a striped line and two bends. The image with cones comes from a later part of the dataset. The [source file](SmartCC%2B%2B%206.4/res/samples/output_video2.mp4) lists 1 FPS. The silent preview presents images 20–219 at 25 FPS for inspection. This rate has no relation to the timing of the original scene. Frame numbers start at zero.
 
 ### From a camera crop to a binary mask
 
@@ -47,7 +51,7 @@ The preview shows a striped line and two bends. The image with cones comes from 
 
 The dark patch creates an extra black-to-white transition. A scan across this row can find the patch before the actual track boundary. The track pipeline resizes the crop to 186 × 70 pixels and clamps Otsu’s threshold to the range 90–110. Compare the [archived calibration images](SmartCC%2B%2B%206.4/camera%20range) with the preprocessing code in [ImageProcess.cpp](SmartCC%2B%2B%206.4/ImageProcess.cpp#L293-L321). These are separate calibration examples.
 
-**素材说明**　这段预览由采集数据集时保存的 200 张截图按序拼接而成，不能作为实车运行录像或比赛用时的证据。每秒 25 帧仅为展示设置。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
+**素材说明**　6 秒视频取自 0818 工程的离线调试样本，按原文件帧率连续截取，无法据此确认当时的控制方式或实车速度。上面的数据集截图与该视频来自不同文件。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
 
 ---
 
