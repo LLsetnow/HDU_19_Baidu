@@ -26,13 +26,14 @@ On the clear stretch the estimate runs straight. Near the cone it bends left. In
 
 **版本与图示说明**　本仓库保留 6.4 源码。团队后续在 0818 工程中区分了不同尺寸的环岛与不同车辆类别，并可在关闭舵机输出的板端环境中逐帧检查存图。上排保留程序绘制的状态和读数，下排为原始算法输出。红线为估计中线，不能据此推断实车行驶轨迹。
 
-### From cones to a bend · 6 s
+### Track tests filmed from the sidelines
 
-[![Front wheels, yellow cones and a dark block on the left side of the track](docs/media/board-0818.webp)](docs/media/board-0818.mp4)
+| Linked turns | Hairpin turn | S-bends from above |
+| --- | --- | --- |
+| [![The car rounds the near bend and continues through the turns farther back.](docs/media/multi-turn.webp)](docs/media/multi-turn.mp4) | [![The car rounds a tight turn and returns along the adjacent straight.](docs/media/hairpin.webp)](docs/media/hairpin.mp4) | [![An overhead view shows the car winding through a tight S-shaped section.](docs/media/s-bends.webp)](docs/media/s-bends.mp4) |
+| [Play MP4](docs/media/multi-turn.mp4) | [Play MP4](docs/media/hairpin.mp4) | [Play MP4](docs/media/s-bends.mp4) |
 
-[Play the silent clip](docs/media/board-0818.mp4) · [English captions](docs/media/track-replay.vtt) · [Portfolio player](https://portfolio.akai.ink/#smartcar)
-
-This excerpt follows the cones past a dark block to a bend. It preserves 180 consecutive frames at the source file’s 30 fps. The team used the file for offline debugging in the 0818 project. The archive does not establish the original capture speed or whether the car was steering autonomously.
+Each silent clip shows a continuous excerpt at the source playback rate. [Play the clips in the portfolio](https://portfolio.akai.ink/#smartcar).
 
 ### Dataset stills
 
@@ -51,7 +52,7 @@ We collected these separate [dataset images](SmartCC%2B%2B%206.4/res/samples/out
 
 The dark patch creates an extra black-to-white transition. A scan across this row can find the patch before the actual track boundary. The track pipeline resizes the crop to 186 × 70 pixels and clamps Otsu’s threshold to the range 90–110. Compare the [archived calibration images](SmartCC%2B%2B%206.4/camera%20range) with the preprocessing code in [ImageProcess.cpp](SmartCC%2B%2B%206.4/ImageProcess.cpp#L293-L321). These are separate calibration examples.
 
-**素材说明**　6 秒视频取自 0818 工程的离线调试样本，按原文件帧率连续截取，无法据此确认当时的控制方式或实车速度。上面的数据集截图与该视频来自不同文件。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
+**素材说明**　实车片段为场外视角，按原播放速度连续截取。标定图、裁剪图和二值图分别来自 `camera range` 下的 `3.jpg`、`1.jpg` 和 `2.bmp`。下文第八节介绍离线回放的配置方法。
 
 ---
 
