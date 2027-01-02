@@ -26,6 +26,14 @@ On the clear stretch the estimate runs straight. Near the cone it bends left. In
 
 **版本与图示说明**　本仓库保留 6.4 源码。团队后续在 0818 工程中区分了不同尺寸的环岛与不同车辆类别，并可在关闭舵机输出的板端环境中逐帧检查存图。上排保留程序绘制的状态和读数，下排为原始算法输出。红线为估计中线，不能据此推断实车行驶轨迹。
 
+### Full competition run
+
+[![The model car on the competition course](docs/media/competition-run.webp)](docs/media/competition-run.mp4)
+
+[Watch the full run (MP4, 25 s)](docs/media/competition-run.mp4) · [Portfolio player](https://portfolio.akai.ink/#competition-run)
+
+The car completes its run at the 19th National University Students Intelligent Car Race. The clip keeps all the original frames at their original pace. The public version is silent and blurs spectators.
+
 ### Track tests filmed from the sidelines
 
 | Linked turns | Hairpin turn | S-bends from above |
