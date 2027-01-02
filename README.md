@@ -32,7 +32,7 @@ On the clear stretch the estimate runs straight. Near the cone it bends left. In
 
 [Watch the full run (MP4, 25 s)](docs/media/competition-run.mp4) · [Portfolio player](https://portfolio.akai.ink/#competition-run)
 
-The car completes its run at the 19th National University Students Intelligent Car Race. The clip keeps all the original frames at their original pace. The public version is silent and blurs spectators.
+The car completes its run at the 19th National University Students Intelligent Car Race. The clip keeps all the original frames at their original pace. The public version is silent and applies localized blur to spectator faces.
 
 ### Track tests filmed from the sidelines
 
