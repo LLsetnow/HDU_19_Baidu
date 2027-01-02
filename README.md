@@ -30,7 +30,7 @@ On the clear stretch the estimate runs straight. Near the cone it bends left. In
 
 | Linked turns | Hairpin turn | S-bends from above |
 | --- | --- | --- |
-| [![The car rounds the near bend and continues through the turns farther back.](docs/media/multi-turn.webp)](docs/media/multi-turn.mp4) | [![The car rounds a tight turn and returns along the adjacent straight.](docs/media/hairpin.webp)](docs/media/hairpin.mp4) | [![An overhead view shows the car winding through a tight S-shaped section.](docs/media/s-bends.webp)](docs/media/s-bends.mp4) |
+| [![The car rounds the near bend and continues through the turns farther back.](docs/media/multi-turn.webp)](docs/media/multi-turn.mp4) | [![The car approaches on the straight, rounds the hairpin and continues along the return straight.](docs/media/hairpin.webp)](docs/media/hairpin.mp4) | [![An overhead view shows the car winding through a tight S-shaped section.](docs/media/s-bends.webp)](docs/media/s-bends.mp4) |
 | [Play MP4](docs/media/multi-turn.mp4) | [Play MP4](docs/media/hairpin.mp4) | [Play MP4](docs/media/s-bends.mp4) |
 
 Each silent clip shows a continuous excerpt at the source playback rate. [Play the clips in the portfolio](https://portfolio.akai.ink/#smartcar).
